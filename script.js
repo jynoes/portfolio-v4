@@ -247,7 +247,7 @@ const PORTFOLIO_DATA = {
       summary:        "A case study for a job application. Click to know what happened.",
       detail:         `A conceptual solution reimagining digital healthcare management. Built as a design assessment, this project focuses on simplifying complex health-related information into an intuitive, accessible, and business-driven mobile interface.`,
       links: [
-        { label: "Figma →", url: "#" },
+        { label: "Figma Prototype →", url: "https://www.figma.com/proto/Vo653Mx1OljiTpOHz5mBtz/Maxicare-Design-Exam?node-id=0-1&t=JvtknMYxiRo7q5Qy-1" },
       ],
       /* ── Case study content ─────────────────────────────────
          ★ EDIT: this is placeholder copy — replace every field
