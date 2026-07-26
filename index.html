@@ -194,19 +194,16 @@
         </div>
 
         <!-- Main heading — set by renderHero() -->
-        <h1 id="hero-heading" class="fade-in"></h1>
+        <h1 id="hero-heading" class="fade-in" style="pointer-events: none"></h1>
 
         <!-- Short bio — set by renderHero() -->
-        <p id="hero-bio" class="fade-in"></p>
+        <p id="hero-bio" class="fade-in" style="pointer-events: none"></p>
 
         <!-- CTA Buttons -->
         <div class="hero-cta-row fade-in">
-          <a href="#" data-page="contact" class="btn btn-primary hero-cta-link">
-            <span class="btn-text-wrap">
-              <span class="btn-text">Get in touch →</span>
-              <span class="btn-text btn-text-clone" aria-hidden="true">Get in touch →</span>
-            </span>
-          </a>
+
+          <span id="hero-cal-slot"></span>
+          
           <a href="#" data-page="about" class="btn btn-ghost hero-cta-link">
             <span class="btn-text-wrap">
               <span class="btn-text">About me</span>
@@ -214,7 +211,7 @@
             </span>
           </a>
           <!-- "Book a call" button — injected by renderCalButtons() in script.js -->
-<span id="hero-cal-slot"></span>
+          
         </div>
 
       </div>

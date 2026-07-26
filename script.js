@@ -1321,7 +1321,7 @@ function renderCalButtons() {
   `;
 
   const heroSlot = document.getElementById('hero-cal-slot');
-  if (heroSlot) heroSlot.innerHTML = buttonHTML('btn-ghost');
+  if (heroSlot) heroSlot.innerHTML = buttonHTML('btn-primary');
 
   const contactSlot = document.getElementById('contact-cal-slot');
   if (contactSlot) contactSlot.innerHTML = buttonHTML('btn-primary');
