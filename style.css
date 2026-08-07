@@ -1076,6 +1076,47 @@ html.light .nav-hatch { background-color: var(--color-surface); }
 .service-card:hover .hover-line { clip-path: inset(0 0 0 0); }
 
 /* ================================================================
+   11c. CALL TO ACTION
+   ----------------------------------------------------------------
+   Closing CTA for the Work page — text + button on the left,
+   a photo on the right. Reuses .container / .label / .btn tokens.
+================================================================ */
+
+.cta-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 3rem;
+  overflow: hidden;
+}
+
+.cta-content h2 {
+  margin-bottom: 1rem;
+}
+
+.cta-content p {
+  max-width: 480px;
+  margin-bottom: 2rem;
+}
+
+.cta-image {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.cta-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* ================================================================
    12. EXPERIENCE / TIMELINE
 ================================================================ */
 
@@ -1461,6 +1502,10 @@ footer span { color: var(--color-accent-light); }
   .cs-hero     { height: 220px; }
   .cs-nav      { grid-template-columns: 1fr; }
   .cs-nav-next { text-align: left; align-items: flex-start; }
+  .about-photo   { max-width: 280px; margin: 0 auto; aspect-ratio: 1; }
+  .cta-section { grid-template-columns: 1fr; padding: 2.25rem; gap: 2rem; text-align: center; }
+  .cta-content p { margin-left: auto; margin-right: auto; }
+  .cta-image   { order: -1; aspect-ratio: 16 / 9; }
 }
 
 @media (max-width: 640px) {
@@ -1498,6 +1543,11 @@ footer span { color: var(--color-accent-light); }
   #hero-cal-slot { justify-content: center;
         width: 100%;
         max-width: 280px; }
+
+  .services-grid { grid-template-columns: 1fr; }   /* ★ add this line */
+  .cta-section  { grid-template-columns: 1fr; padding: 2rem; gap: 1.75rem; text-align: center; }
+  .cta-content p { margin-left: auto; margin-right: auto; }
+  .cta-image    { order: -1; aspect-ratio: 16 / 9; }
 }
 
 
