@@ -1494,6 +1494,10 @@ footer span { color: var(--color-accent-light); }
   .btn          { justify-content: center; width: 100%; max-width: 280px; }
 
   .cs-step      { grid-template-columns: 44px 1fr; gap: 1rem; }
+
+  #hero-cal-slot { justify-content: center;
+        width: 100%;
+        max-width: 280px; }
 }
 
 
