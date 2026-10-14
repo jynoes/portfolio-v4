@@ -380,6 +380,30 @@ services: [
   },
 ],
 
+  /* ── Social Media Designs (masonry) ───────────────────────────
+     To add a design: drop the image in images/social/ and add one
+     line here. Nothing else needs to change.
+     image:   path to the file (required)
+     alt:     accessibility text (required)
+     title:   optional, shown on hover and in the lightbox
+     ratio:   optional, e.g. "4/5" or "1/1". Reserves the space
+              before the image loads so the layout doesn't jump.   */
+  socialDesignsInitial: 9,   /* how many show before "Show more"   */
+  socialDesigns: [
+    { image: "images/social/Konica Minolta Award 5.png", alt: "Social media post 1", title: "", ratio: "4/5" },
+    { image: "images/social/Holy Week 2026.png", alt: "Social media post 2", ratio: "1/1" },
+    { image: "images/social/AccurioShine Specs (March) 2.png", alt: "Social media post 3", ratio: "9/16" },
+    { image: "images/social/Business Loan.png", alt: "Social media post 4", ratio: "4/5" },
+    { image: "images/social/AccurioShine 3601.png", alt: "Social media post 5", ratio: "1/1" },
+    { image: "images/social/AccurioPress C4070 June.png", alt: "Social media post 6", ratio: "4/5" },
+    { image: "images/social/A5 - 6.jpg", alt: "Social media post 6", ratio: "4/5" },
+    { image: "images/social/A4 - 10.png", alt: "Social media post 6", ratio: "4/5" },
+    { image: "images/social/537748448_1160537612764081_2002462454215863082_n (1).jpg", alt: "Social media post 6", ratio: "4/5" },
+    { image: "images/social/494147898_1073009604850216_3278381334888915199_n.jpg", alt: "Social media post 6", ratio: "4/5" },
+    { image: "images/social/488253156_1053701810114329_1000192243628668818_n.jpg", alt: "Social media post 6", ratio: "4/5" },
+    { image: "images/social/486231390_1044964050988105_5837554948665194645_n.jpg", alt: "Social media post 6", ratio: "4/5" },
+  ],
+
   /* ── Social Links ─────────────────────────────────────────── */
   /* icon: any emoji. url: full URL. handle: text shown on the right */
   socials: [
@@ -1363,6 +1387,106 @@ function renderFooter() {
   if (name) name.textContent = PORTFOLIO_DATA.name;
 }
 
+/* ================================================================
+   9b. SOCIAL MEDIA DESIGNS (masonry + lightbox)
+   ----------------------------------------------------------------
+   Reads PORTFOLIO_DATA.socialDesigns. Shows the first N items, then
+   a "Show more" button reveals the rest in batches of N.
+================================================================ */
+
+let socialShown = 0;
+let lbIndex = 0;
+
+function socialItemHTML(d, i) {
+  /* Optional w/h = the image's real pixel size. The browser uses them
+     to reserve the correct space before loading, so there's no layout jump. */
+  const size = (d.w && d.h) ? `width="${d.w}" height="${d.h}"` : '';
+  return `
+    <button type="button" class="masonry-item fade-in"
+            data-index="${i}" aria-label="View design: ${d.title || d.alt}">
+      <img src="${d.image}" alt="${d.alt}" ${size} loading="lazy"
+           onerror="this.closest('.masonry-item').style.display='none'" />
+      ${d.title ? `<span class="masonry-caption">${d.title}</span>` : ''}
+    </button>`;
+}
+
+function renderSocialDesigns() {
+  const grid = document.getElementById('masonry-grid');
+  if (!grid || !PORTFOLIO_DATA.socialDesigns?.length) return;
+
+  socialShown = 0;
+  grid.innerHTML = '';
+  showMoreSocialDesigns();
+
+  /* One delegated listener handles every item, including ones added later */
+  grid.addEventListener('click', e => {
+    const item = e.target.closest('.masonry-item');
+    if (item) openLightbox(parseInt(item.dataset.index, 10));
+  });
+}
+
+function showMoreSocialDesigns() {
+  const all   = PORTFOLIO_DATA.socialDesigns;
+  const batch = PORTFOLIO_DATA.socialDesignsInitial || 9;
+  const grid  = document.getElementById('masonry-grid');
+  const more  = document.getElementById('masonry-more');
+
+  const next = all.slice(socialShown, socialShown + batch);
+  grid.insertAdjacentHTML('beforeend', next.map((d, i) => socialItemHTML(d, socialShown + i)).join(''));
+  socialShown += next.length;
+
+  if (socialShown < all.length) {
+    more.innerHTML = `
+      <button type="button" class="btn btn-ghost" id="masonry-more-btn">
+        Show more (${all.length - socialShown} left)
+      </button>`;
+    document.getElementById('masonry-more-btn').addEventListener('click', showMoreSocialDesigns);
+  } else {
+    more.innerHTML = '';
+  }
+
+  setTimeout(initScrollObserver, 50);   /* animate newly added items */
+}
+
+/* ── Lightbox ───────────────────────────────────────────────── */
+function openLightbox(index) {
+  const all = PORTFOLIO_DATA.socialDesigns;
+  lbIndex = (index + all.length) % all.length;
+  const d = all[lbIndex];
+
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lb-img').src = d.image;
+  document.getElementById('lb-img').alt = d.alt;
+  document.getElementById('lb-caption').textContent =
+    `${d.title ? d.title + ' · ' : ''}${lbIndex + 1} / ${all.length}`;
+
+  lb.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').hidden = true;
+  document.body.style.overflow = '';
+}
+
+function initLightbox() {
+  const lb = document.getElementById('lightbox');
+  if (!lb) return;
+
+  lb.querySelector('.lb-close').addEventListener('click', closeLightbox);
+  lb.querySelector('.lb-prev').addEventListener('click', () => openLightbox(lbIndex - 1));
+  lb.querySelector('.lb-next').addEventListener('click', () => openLightbox(lbIndex + 1));
+
+  /* Click on the dark backdrop closes it */
+  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowLeft')  openLightbox(lbIndex - 1);
+    if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+  });
+}
 
 /* ================================================================
    10. EVENT LISTENERS
@@ -1443,6 +1567,9 @@ document.addEventListener('click', e => {
   renderCalButtons();   /* "Book a call" buttons (Cal.com) */
   initCalEmbed();       /* Boot + theme the Cal.com embed   */
   initScrollObserver(); /* Kick off scroll animations            */
+
+  renderSocialDesigns(); /* Social media masonry */
+  initLightbox();        /* Lightbox for the masonry */
 
   /* Deep link: if the page loaded on "#project/{id}", open it directly */
   const initialMatch = window.location.hash.match(/^#project\/(.+)$/);

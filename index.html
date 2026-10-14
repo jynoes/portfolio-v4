@@ -232,6 +232,24 @@
       </div>
     </section><!-- /projects -->
 
+    <!-- ── Social Media Designs ───────────────────────────────── -->
+<section class="section" style="padding-top: 1rem;" aria-label="Social media designs">
+  <div class="container">
+
+    <div class="section-header fade-in">
+      <div class="label">Social Media Designs</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- Items injected by renderSocialDesigns() in script.js -->
+    <div class="masonry" id="masonry-grid"></div>
+
+    <!-- "Show more" button, injected only when there are hidden items -->
+    <div class="masonry-more" id="masonry-more"></div>
+
+  </div>
+</section><!-- /social designs -->
+
     <!-- ── Services ───────────────────────────────────────────── -->
 <section class="section" style="padding-top: 1rem;" aria-label="Services">
   <div class="container">
@@ -296,7 +314,6 @@
     </section><!-- /cta -->
 
   </main><!-- /page-home -->
-
 
 
   <!-- ==========================================================
@@ -504,6 +521,14 @@
     <p>2026</p>
   </footer>
 
+  <!-- Lightbox for social media designs -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Design preview" hidden>
+  <button type="button" class="lb-btn lb-close" aria-label="Close">✕</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous">←</button>
+  <img id="lb-img" src="" alt="" />
+  <button type="button" class="lb-btn lb-next" aria-label="Next">→</button>
+  <div id="lb-caption"></div>
+</div>
 
   <!-- ==========================================================
        JAVASCRIPT — loaded at the bottom so HTML is ready first

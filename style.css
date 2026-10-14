@@ -1113,6 +1113,126 @@ html.light .nav-hatch { background-color: var(--color-surface); }
 }
 
 /* ================================================================
+   11c. MASONRY — SOCIAL MEDIA DESIGNS
+   CSS columns: items flow top-to-bottom, each keeps its natural
+   height. Change column-count to change density.
+================================================================ */
+
+.masonry {
+  column-count: 3;
+  column-gap: 1.25rem;
+}
+
+.masonry-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  break-inside: avoid;
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition-base), opacity 0.55s ease, transform 0.55s ease;
+}
+
+.masonry-item:hover,
+.masonry-item:focus-visible {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.masonry-item img {
+  width: 100%;
+  height: auto;           /* keeps each design's natural ratio */
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.masonry-item:hover img { transform: scale(1.03); }
+
+/* Optional caption that slides up on hover */
+.masonry-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 1.5rem 1rem 0.85rem;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.masonry-item:hover .masonry-caption,
+.masonry-item:focus-visible .masonry-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.masonry-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+/* ── Lightbox ─────────────────────────────────────────────── */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.88);
+  padding: 4rem 1rem;
+}
+
+#lightbox[hidden] { display: none; }
+
+#lb-img {
+  max-width: min(92vw, 1100px);
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+#lb-caption {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 0; right: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #d4d4d8;
+}
+
+.lb-btn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.lb-btn:hover { background: var(--color-accent); }
+.lb-close { top: 1.25rem; right: 1.25rem; }
+.lb-prev  { left: 1.25rem;  top: 50%; transform: translateY(-50%); }
+.lb-next  { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+
+/* ================================================================
    12. EXPERIENCE / TIMELINE
 ================================================================ */
 
@@ -1502,6 +1622,9 @@ footer span { color: var(--color-accent-light); }
   .cta-section { grid-template-columns: 1fr; padding: 2.25rem; gap: 2rem; text-align: center; }
   .cta-content p { margin-left: auto; margin-right: auto; }
   .cta-image   { order: -1; aspect-ratio: 16 / 9; }
+
+  .masonry { column-count: 2; column-gap: 0.9rem; }
+  .masonry-item { margin-bottom: 0.9rem; }
 }
 
 @media (max-width: 640px) {
@@ -1544,6 +1667,9 @@ footer span { color: var(--color-accent-light); }
   .cta-section  { grid-template-columns: 1fr; padding: 2rem; gap: 1.75rem; text-align: center; }
   .cta-content p { margin-left: auto; margin-right: auto; }
   .cta-image    { order: -1; aspect-ratio: 16 / 9; }
+
+  .lb-prev { left: 0.5rem; }
+  .lb-next { right: 0.5rem; }
 }
 
 
