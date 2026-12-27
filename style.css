@@ -566,243 +566,87 @@ html.light .nav-hatch { background-color: var(--color-surface); }
 
 
 /* ================================================================
-   7. HERO SECTION — Geometric grid-background style
-   ----------------------------------------------------------------
-   The hero fills the viewport with a CSS grid of equal cells.
-   Each cell has a visible border, and corner "bracket" markers
-   are drawn with ::before / ::after pseudo-elements via JS-added
-   wrapper divs. The heading is bold and full-width, centred.
+   7. HERO SECTION - sketchbook: your drawings pinned around the intro
 ================================================================ */
-
 #hero {
   position: relative;
   min-height: calc(100vh - var(--nav-height));
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  /* No padding — the grid and content handle spacing */
+  background-image: radial-gradient(var(--color-border) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
 }
 
-/* ── Full-bleed grid background ───────────────────────────────
-   A 4 × N grid of cells that tiles the entire hero area.
-   Drawn with a CSS background pattern (no extra DOM nodes).
-──────────────────────────────────────────────────────────────── */
-#hero-grid-bg {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: repeat(6, 1fr);
-  pointer-events: none;
-  z-index: 0;
-  padding: 20px;
-  gap: 20px;
-  row-gap: 20px;
-  opacity: 0.7;
-}
+.hero-content { position: relative; z-index: 2; max-width: 640px; padding: 3rem 1.5rem; text-align: center; }
 
-
-
-/* Each grid cell */
-.hero-grid-cell {
-  border-right: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  border-left: 1px solid var(--color-border);
-  border-top: 1px solid var(--color-border);
-  position: relative;
-}
-
-/* Left edge of each row — border on the left */
-.hero-grid-cell:nth-child(4n+1) {
-  border-left: 1px solid var(--color-border);
-}
-
-/* Top row — border on top */
-.hero-grid-cell:nth-child(-n+4) {
-  border-top: 1px solid var(--color-border);
-}
-
-/* ── Corner bracket markers ───────────────────────────────────
-   Each cell has 4 <span> children (injected by renderHeroGrid).
-   Every span is the same size and positioned absolutely at its
-   corner. Only 2 of its 4 possible borders are drawn, forming
-   an L-shaped bracket. The border-width shorthand controls which
-   sides are visible:
-     border-width: top right bottom left
-     0 = invisible, var(--bracket-w) = visible
-──────────────────────────────────────────────────────────────── */
-.hero-grid-cell {
-  position: relative;    /* needed so corner spans position against the cell */
-}
-
-/* Shared styles for all 4 corner spans */
-.hero-grid-cell .corner-tl,
-.hero-grid-cell .corner-tr,
-.hero-grid-cell .corner-bl,
-.hero-grid-cell .corner-br {
-  position: absolute;
-  width: 10px;          /* ★ EDIT: bracket arm length */
-  height: 10px;         /* ★ EDIT: bracket arm length */
-  border-style: solid;
-  border-color: var(--color-border-glow);
-  border-width: 0;      /* start with no borders, each class enables its two sides */
-}
-
-/* Top-left: show top edge + left edge */
-.hero-grid-cell .corner-tl {
-  top: -1px;
-  left: -1px;
-  border-top-width: 1.5px;    /* ★ EDIT: bracket thickness */
-  border-left-width: 1.5px;
-}
-
-/* Top-right: show top edge + right edge */
-.hero-grid-cell .corner-tr {
-  top: -1px;
-  right: -1px;
-  border-top-width: 1.5px;
-  border-right-width: 1.5px;
-}
-
-/* Bottom-left: show bottom edge + left edge */
-.hero-grid-cell .corner-bl {
-  bottom: -1px;
-  left: -1px;
-  border-bottom-width: 1.5px;
-  border-left-width: 1.5px;
-}
-
-/* Bottom-right: show bottom edge + right edge */
-.hero-grid-cell .corner-br {
-  bottom: -1px;
-  right: -1px;
-  border-bottom-width: 1.5px;
-  border-right-width: 1.5px;
-}
-
-/* ── Ambient glow in the centre ───────────────────────────────
-   Soft radial gradient layered above the grid.
-──────────────────────────────────────────────────────────────── */
-#hero-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 55% 50% at 50% 50%,
-    var(--color-bg)         0%,    /* fully opaque at centre — hides the grid */
-    var(--color-bg)        40%,    /* stays solid behind the text block       */
-    transparent           100%    /* fades out so side grid cells show        */
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* ── Hero content — sits above grid + glow ────────────────────── */
-.hero-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 5rem 1.5rem;
-  max-width: 800px;
-  margin: 0 auto;
-  margin-top: -1rem;
-}
-
-/* ── Availability eyebrow ─────────────────────────────────────
-   Small pill above the heading — status dot + tagline text.
-──────────────────────────────────────────────────────────────── */
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  margin-bottom: 1.75rem;
-  padding: 0.35rem 1rem 0.35rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 100px;
-  background: var(--color-surface);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
 }
 
-.hero-tagline { color: var(--color-text-muted); }
+#hero-heading { font-size: clamp(2.4rem, 5.5vw, 4rem); font-weight: 700; margin-bottom: 1.5rem; }
 
-/* ── Hero heading ─────────────────────────────────────────────
-   Very large, heavy, tight tracking — mimics the bold display
-   heading in the reference image.
-──────────────────────────────────────────────────────────────── */
-#hero-heading {
-  font-size: clamp(2.5rem, 7vw, 5rem);
-  font-weight: 500;
-  line-height: 1.0;
-  letter-spacing: -0.04em;
-  color: var(--color-text);
-  margin-bottom: 1.25rem;
+/* hand-drawn underline */
+.scribble {
+  text-decoration: underline wavy var(--color-accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
 }
 
-/* ── Hero bio ─────────────────────────────────────────────────── */
-#hero-bio {
-  font-size: 1.05rem;
-  color: var(--color-text-muted);
-  max-width: 100%;
-  margin: 0 auto 2.5rem;
-  line-height: 1.7;
-  font-weight: 300;
-}
+#hero-bio { margin-bottom: 2rem; }
 
-/* ── CTA row ──────────────────────────────────────────────────── */
-.hero-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  justify-content: center;
-}
+.hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
 
-/* ADD THIS BLOCK ↓ */
-#hero-icons {
+/* Paper stays light in both themes so dark line art is visible */
+.doodle {
   position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
+  width: clamp(130px, 14vw, 190px);
+  padding: 10px 10px 4px;
+  background: #fff;
+  color: #27272a;
+  border: 2px solid #27272a;
+  border-radius: 4px 14px 6px 12px;
+  box-shadow: 5px 6px 0 var(--color-accent);
+  text-align: center;
+  font: 600 1.25rem 'Caveat', cursive;
+  transform: rotate(var(--tilt));
+  transition: transform var(--transition-base);
 }
-
-.hero-icon {
+.doodle:hover { transform: rotate(0deg) scale(1.08); }
+.doodle::before {            /* tape */
+  content: '';
   position: absolute;
-  top: var(--hi-top);
-  left: var(--hi-left);
-  color: var(--color-border-glow);
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.15) rotate(var(--hi-rot));
-  transition: opacity 0.5s ease, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-  will-change: transform, opacity;
+  top: -12px;
+  left: 30%;
+  width: 40%;
+  height: 20px;
+  background: rgba(245, 200, 90, 0.7);
 }
+.doodle svg, .doodle img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.doodle svg { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.doodle.has-art svg { display: none; }
 
-.hero-icon.popped {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1) rotate(var(--hi-rot));
-  animation: hero-icon-float var(--hi-float-dur, 7s) ease-in-out var(--hi-float-delay, 0s) infinite;
+.doodle-1 { top: 9%;    left: 4%;  --tilt: -7deg; }
+.doodle-2 { top: 13%;   right: 4%; --tilt: 6deg; }
+.doodle-3 { bottom: 8%; left: 7%;  --tilt: 5deg; }
+.doodle-4 { bottom: 10%; right: 6%; --tilt: -5deg; }
+
+/* Narrower screens: drawings move under the text so nothing overlaps */
+@media (max-width: 1100px) {
+  .hero-doodles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; width: 100%; max-width: 720px; padding: 1rem 1.5rem 3rem; }
+  .doodle { position: relative; inset: auto; width: auto; }
 }
-
-@keyframes hero-icon-float {
-  0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(var(--hi-rot)) translateY(0); }
-  50%      { transform: translate(-50%, -50%) scale(1) rotate(var(--hi-rot)) translateY(-8px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-icon {
-    transition: opacity 0.3s ease;
-    transform: translate(-50%, -50%) scale(1) rotate(var(--hi-rot));
-  }
-  .hero-icon.popped { animation: none; }
-}
-
 @media (max-width: 640px) {
-  #hero-icons { display: none; }
+  .hero-doodles { grid-template-columns: repeat(2, 1fr); max-width: 360px; }
 }
-/* ADD THIS BLOCK ↑ */
+@media (prefers-reduced-motion: reduce) { .doodle { transition: none; } }
 
 
 /* ================================================================
@@ -1074,163 +918,6 @@ html.light .nav-hatch { background-color: var(--color-surface); }
 /* Option B — sweep */
 .hover-line { clip-path: inset(0 100% 0 0); transition: clip-path 0.6s ease; }
 .service-card:hover .hover-line { clip-path: inset(0 0 0 0); }
-
-/* ================================================================
-   11c. CALL TO ACTION
-   ----------------------------------------------------------------
-   Closing CTA for the Work page — text + button on the left,
-   a photo on the right. Reuses .container / .label / .btn tokens.
-================================================================ */
-
-.cta-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 2rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: 3rem;
-  overflow: hidden;
-}
-
-.cta-content h2 {
-  margin-bottom: 1rem;
-}
-
-.cta-content p {
-  max-width: 480px;
-  margin-bottom: 2rem;
-}
-
-.cta-image {
-  width: 100%;
-  height: 100%;
-  min-height: 320px;
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
-}
-
-/* ================================================================
-   11c. MASONRY — SOCIAL MEDIA DESIGNS
-   CSS columns: items flow top-to-bottom, each keeps its natural
-   height. Change column-count to change density.
-================================================================ */
-
-.masonry {
-  column-count: 3;
-  column-gap: 1.25rem;
-}
-
-.masonry-item {
-  display: block;
-  width: 100%;
-  padding: 0;
-  margin: 0 0 1.25rem;
-  break-inside: avoid;
-  position: relative;
-  overflow: hidden;
-  cursor: zoom-in;
-  background: var(--color-surface-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  transition: border-color var(--transition-base), opacity 0.55s ease, transform 0.55s ease;
-}
-
-.masonry-item:hover,
-.masonry-item:focus-visible {
-  border-color: var(--color-accent);
-  outline: none;
-}
-
-.masonry-item img {
-  width: 100%;
-  height: auto;           /* keeps each design's natural ratio */
-  display: block;
-  transition: transform 0.4s ease;
-}
-
-.masonry-item:hover img { transform: scale(1.03); }
-
-/* Optional caption that slides up on hover */
-.masonry-caption {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  padding: 1.5rem 1rem 0.85rem;
-  text-align: left;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #fff;
-  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity var(--transition-base), transform var(--transition-base);
-}
-
-.masonry-item:hover .masonry-caption,
-.masonry-item:focus-visible .masonry-caption {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.masonry-more {
-  display: flex;
-  justify-content: center;
-  margin-top: 0.5rem;
-}
-
-/* ── Lightbox ─────────────────────────────────────────────── */
-#lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.88);
-  padding: 4rem 1rem;
-}
-
-#lightbox[hidden] { display: none; }
-
-#lb-img {
-  max-width: min(92vw, 1100px);
-  max-height: 80vh;
-  object-fit: contain;
-  border-radius: var(--radius-md);
-}
-
-#lb-caption {
-  position: absolute;
-  bottom: 1.25rem;
-  left: 0; right: 0;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: #d4d4d8;
-}
-
-.lb-btn {
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  color: #fff;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: background var(--transition-fast);
-}
-
-.lb-btn:hover { background: var(--color-accent); }
-.lb-close { top: 1.25rem; right: 1.25rem; }
-.lb-prev  { left: 1.25rem;  top: 50%; transform: translateY(-50%); }
-.lb-next  { right: 1.25rem; top: 50%; transform: translateY(-50%); }
 
 /* ================================================================
    12. EXPERIENCE / TIMELINE
@@ -1618,13 +1305,6 @@ footer span { color: var(--color-accent-light); }
   .cs-hero     { height: 220px; }
   .cs-nav      { grid-template-columns: 1fr; }
   .cs-nav-next { text-align: left; align-items: flex-start; }
-  .about-photo   { max-width: 280px; margin: 0 auto; aspect-ratio: 1; }
-  .cta-section { grid-template-columns: 1fr; padding: 2.25rem; gap: 2rem; text-align: center; }
-  .cta-content p { margin-left: auto; margin-right: auto; }
-  .cta-image   { order: -1; aspect-ratio: 16 / 9; }
-
-  .masonry { column-count: 2; column-gap: 0.9rem; }
-  .masonry-item { margin-bottom: 0.9rem; }
 }
 
 @media (max-width: 640px) {
@@ -1647,29 +1327,12 @@ footer span { color: var(--color-accent-light); }
 
   .services-grid { grid-template-columns: 1fr; }   /* ★ add this line */
 
-  /* Hero grid: hide on mobile */
-  #hero-grid-bg {
-    display: none;
-  }
-
-  #hero-heading { font-size: clamp(2rem, 10vw, 3rem); }
+#hero-heading { font-size: clamp(2rem, 10vw, 3rem); }
 
   .hero-cta-row { flex-direction: column; align-items: center; }
   .btn          { justify-content: center; width: 100%; max-width: 280px; }
 
   .cs-step      { grid-template-columns: 44px 1fr; gap: 1rem; }
-
-  #hero-cal-slot { justify-content: center;
-        width: 100%;
-        max-width: 280px; }
-
-  .services-grid { grid-template-columns: 1fr; }   /* ★ add this line */
-  .cta-section  { grid-template-columns: 1fr; padding: 2rem; gap: 1.75rem; text-align: center; }
-  .cta-content p { margin-left: auto; margin-right: auto; }
-  .cta-image    { order: -1; aspect-ratio: 16 / 9; }
-
-  .lb-prev { left: 0.5rem; }
-  .lb-next { right: 0.5rem; }
 }
 
 
